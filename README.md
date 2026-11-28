@@ -1,8 +1,8 @@
-# AI agent frameworks compared
+# AI Agent Frameworks Compared: One Agent Built in LangGraph, CrewAI, OpenAI Agents SDK, Google ADK, Pydantic AI and Mastra
 
 One small agent, built eight times: with no framework, LangGraph, the OpenAI Agents SDK, Pydantic AI, CrewAI, Google ADK, the Vercel AI SDK and Mastra. Same task, same tools, same five test questions, same checks. Every number below was measured by a script in this repository, and every implementation runs offline, with no API key.
 
-It is meant to answer "which AI agent framework should I use?" with code you can run and read side by side, rather than with feature lists. It does not measure model quality. Read [What the fake server does and does not test](#what-the-fake-server-does-and-does-not-test) before drawing conclusions.
+It is for developers choosing an AI agent framework in Python or TypeScript. It answers "which AI agent framework should I use?" with code you can run and read side by side, rather than with feature lists. It does not measure model quality. Read [What the fake server does and does not test](#what-the-fake-server-does-and-does-not-test) before drawing conclusions.
 
 ## Contents
 
@@ -15,6 +15,7 @@ It is meant to answer "which AI agent framework should I use?" with code you can
 - [What the fake server does and does not test](#what-the-fake-server-does-and-does-not-test)
 - [Not yet implemented](#not-yet-implemented)
 - [Repository layout](#repository-layout)
+- [Related repositories](#related-repositories)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -25,7 +26,7 @@ A research assistant for an engineering team. It has two tools and must return a
 | Tool | What it does |
 |---|---|
 | `calculator(expression)` | Evaluates arithmetic such as `1.84 * 24 * 30`. It walks the syntax tree and allows numbers and operators only, never `eval`. |
-| `search_docs(query)` | Keyword search over eight short Markdown notes in [research_task/corpus/](research_task/corpus/) (retry policy, GPU costs, retention, deploys and so on). Returns the best one or two notes with their file names. |
+| `search_docs(query)` | Keyword search over eight short Markdown notes in [research_task/corpus/deploy-process.md](research_task/corpus/deploy-process.md) and its seven siblings (retry policy, GPU costs, retention, deploys and so on). Returns the best one or two notes with their file names. |
 
 The final answer has the same shape everywhere:
 
@@ -156,7 +157,7 @@ How to read this table, briefly (the full method and its limits are in [docs/MET
 
 ## Which framework for which situation
 
-These are judgements, drawn from the measurements above and from building the same agent eight times. Each per-framework note in [docs/](docs/) lists the friction behind them.
+These are judgements, drawn from the measurements above and from building the same agent eight times. Each per-framework note, such as [docs/langgraph.md](docs/langgraph.md), lists the friction behind them.
 
 | Your situation | Start with | Why, from this repository |
 |---|---|---|
@@ -171,23 +172,23 @@ These are judgements, drawn from the measurements above and from building the sa
 
 ## FAQ
 
-### Which AI agent framework should I use?
+### What is the best AI agent framework in 2026?
 
 Start from the smallest thing that does the job. For one agent with a handful of tools, the difference between these frameworks is a few dozen lines: every implementation here is between 44 and 73 lines of code. The difference that matters more is what each one brings with it, and how it fails. Look at the install size, the way it asks for structured output, and the step limit table above, then pick the row in [Which framework for which situation](#which-framework-for-which-situation) closest to your case. If you are still unsure, build the golden task yourself in your two candidates: this repository gives you the tools, questions and tests to do that in an afternoon.
 
-### Do I need a framework for AI agents?
+### Do I need an agent framework at all?
 
 Not for a single tool-calling agent. The [no-framework version](frameworks/plain_openai/agent.py) uses only the OpenAI Python SDK and passes the same tests. It is the longest implementation here, mainly because it spells out the two tool schemas by hand, and it has the smallest Python install. A framework starts paying for itself when you need things you would otherwise build: persistence and resumable runs, human approval steps, multi-agent handoffs, tracing, or switching between many model providers.
 
-### LangGraph vs CrewAI
+### LangGraph vs CrewAI: which should I use?
 
 They sit at different levels. LangGraph is low level: you define state, nodes and edges, and the graph runs exactly what you wrote ([agent.py](frameworks/langgraph/agent.py)). CrewAI is high level: you describe agents by role, goal and backstory, give them tasks, and the crew runs them ([agent.py](frameworks/crewai/agent.py)). In this repository LangGraph installed far fewer packages and much less on disk than CrewAI, and its control flow is visible in the code. CrewAI asked for the final answer by putting the JSON schema in the prompt and parsing the reply, where LangGraph used the model's JSON schema mode. Choose LangGraph when you want control over the flow, CrewAI when the role-and-task model matches how you think about the problem.
 
-### OpenAI Agents SDK vs LangGraph
+### OpenAI Agents SDK vs LangGraph: which should I use?
 
 The OpenAI Agents SDK gives you an agent loop with a small API: an `Agent` with instructions, tools and an output type, run by `Runner` ([agent.py](frameworks/openai_agents/agent.py)). LangGraph makes you build the loop as a graph ([agent.py](frameworks/langgraph/agent.py)). For this task the SDK needed fewer lines and no graph wiring; LangGraph's version made one extra model call per question because of how it formats the final answer (a choice in this implementation, explained in [docs/langgraph.md](docs/langgraph.md)). Two things to know about the SDK: its default model class speaks OpenAI's Responses API, so other servers need `OpenAIChatCompletionsModel`, and its tracing tried to upload to OpenAI in this setup until it was turned off ([details](docs/openai-agents-sdk.md)).
 
-### Pydantic AI vs OpenAI Agents SDK
+### Pydantic AI vs OpenAI Agents SDK: which should I use?
 
 Both are small, typed agent loops with structured output. Of the Python frameworks, Pydantic AI had the shortest implementation here and the fewest installed packages. By default it returns structured output by offering the model a `final_result` tool, while the Agents SDK uses JSON schema mode. Both worked with an OpenAI-compatible server without extra packages.
 
@@ -248,6 +249,17 @@ results/<date>/       the measured data, as JSON and Markdown
 docs/                 method, and one note per framework
 tests/                tests for the tools, the fake server and the harness itself
 ```
+
+## Related repositories
+
+- [production-ai-backend](https://github.com/arslanramay/production-ai-backend) — go here to see how to put an LLM behind a FastAPI API with keys, rate limits and retries
+- [mcp-server-cookbook](https://github.com/arslanramay/mcp-server-cookbook) — go here to give an agent tools through the Model Context Protocol
+- [rag-pipeline-cookbook](https://github.com/arslanramay/rag-pipeline-cookbook) — go here to give an agent retrieval over your own documents
+- [llm-evals-and-guardrails-guide](https://github.com/arslanramay/llm-evals-and-guardrails-guide) — go here to test agents and defend them against prompt injection
+- [awesome-typescript-ai-agents](https://github.com/arslanramay/awesome-typescript-ai-agents) — go here for more TypeScript agent libraries and examples
+- [awesome-gcp-ai-engineering](https://github.com/arslanramay/awesome-gcp-ai-engineering) — go here for more on Google ADK and agents on Google Cloud
+- [awesome-aws-ai-engineering](https://github.com/arslanramay/awesome-aws-ai-engineering) — go here for agents on AWS, including Strands Agents, which is not covered here
+- [ai-engineering-toolkit](https://github.com/arslanramay/ai-engineering-toolkit) — go here for a wider list of tools for building LLM apps
 
 ## Contributing
 
