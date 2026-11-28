@@ -1,0 +1,408 @@
+{
+  "date": "2026-11-29",
+  "environment": {
+    "python": "3.13.18",
+    "node": "24.22.0",
+    "os": "macOS 27.2.1",
+    "machine": "arm64",
+    "cpu": "Apple M5 Pro",
+    "import_runs": 7
+  },
+  "frameworks": [
+    {
+      "id": "plain_openai",
+      "name": "No framework (OpenAI SDK)",
+      "lang": "Python",
+      "doc": "no-framework",
+      "limit_setting": "`for` loop over `max_steps`",
+      "installed_packages": 14,
+      "install_bytes": 19444856,
+      "largest": [
+        {
+          "name": "openai",
+          "bytes": 9477888
+        },
+        {
+          "name": "pydantic_core",
+          "bytes": 4732194
+        },
+        {
+          "name": "pydantic",
+          "bytes": 1836273
+        }
+      ],
+      "versions": {
+        "openai": "3.60.0"
+      },
+      "loc": 73,
+      "import_seconds": 0.172,
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "JSON schema (response_format)",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised RuntimeError",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "openai/openai-python",
+        "stars": 32268,
+        "github_license": "Apache-2.0",
+        "pushed_at": "2026-11-26",
+        "latest_release": "v3.60.0",
+        "latest_release_date": "2026-11-26"
+      },
+      "package_license": "Apache-2.0",
+      "version_published": "2026-11-26"
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "lang": "Python",
+      "doc": "langgraph",
+      "limit_setting": "`recursion_limit` (graph steps)",
+      "installed_packages": 43,
+      "install_bytes": 43449464,
+      "largest": [
+        {
+          "name": "openai",
+          "bytes": 9477888
+        },
+        {
+          "name": "pydantic_core",
+          "bytes": 4732194
+        },
+        {
+          "name": "langsmith",
+          "bytes": 4278295
+        }
+      ],
+      "versions": {
+        "langgraph": "1.2.24",
+        "langchain-openai": "1.8.5"
+      },
+      "loc": 56,
+      "import_seconds": 0.394,
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "model_calls": 17,
+      "structured_output": "extra call with JSON schema",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised GraphRecursionError",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "langchain-ai/langgraph",
+        "stars": 45541,
+        "github_license": "MIT",
+        "pushed_at": "2026-11-26",
+        "latest_release": "cli==0.4.44",
+        "latest_release_date": "2026-11-25"
+      },
+      "package_license": "MIT",
+      "version_published": "2026-11-20"
+    },
+    {
+      "id": "openai_agents",
+      "name": "OpenAI Agents SDK",
+      "lang": "Python",
+      "doc": "openai-agents-sdk",
+      "limit_setting": "`max_turns`",
+      "installed_packages": 38,
+      "install_bytes": 45371027,
+      "largest": [
+        {
+          "name": "cryptography",
+          "bytes": 10934223
+        },
+        {
+          "name": "openai",
+          "bytes": 9477888
+        },
+        {
+          "name": "agents",
+          "bytes": 5369907
+        }
+      ],
+      "versions": {
+        "openai-agents": "0.26.0"
+      },
+      "loc": 53,
+      "import_seconds": 0.452,
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "JSON schema (response_format)",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised MaxTurnsExceeded",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "openai/openai-agents-python",
+        "stars": 30910,
+        "github_license": "MIT",
+        "pushed_at": "2026-11-28",
+        "latest_release": "v0.26.0",
+        "latest_release_date": "2026-11-24"
+      },
+      "package_license": "MIT",
+      "version_published": "2026-11-24"
+    },
+    {
+      "id": "pydantic_ai",
+      "name": "Pydantic AI",
+      "lang": "Python",
+      "doc": "pydantic-ai",
+      "limit_setting": "`UsageLimits(request_limit=...)`",
+      "installed_packages": 26,
+      "install_bytes": 41082501,
+      "largest": [
+        {
+          "name": "pydantic_ai",
+          "bytes": 11860909
+        },
+        {
+          "name": "openai",
+          "bytes": 9477888
+        },
+        {
+          "name": "pydantic_core",
+          "bytes": 4732194
+        }
+      ],
+      "versions": {
+        "pydantic-ai-slim": "2.77.0"
+      },
+      "loc": 44,
+      "import_seconds": 0.358,
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "output tool call",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised UsageLimitExceeded",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "pydantic/pydantic-ai",
+        "stars": 21437,
+        "github_license": "MIT",
+        "pushed_at": "2026-11-28",
+        "latest_release": "v2.77.0",
+        "latest_release_date": "2026-11-27"
+      },
+      "package_license": "MIT",
+      "version_published": "2026-11-28"
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "lang": "Python",
+      "doc": "crewai",
+      "limit_setting": "`Agent(max_iter=...)`",
+      "installed_packages": 119,
+      "install_bytes": 492458357,
+      "largest": [
+        {
+          "name": "lancedb",
+          "bytes": 158493146
+        },
+        {
+          "name": "pyarrow",
+          "bytes": 129935239
+        },
+        {
+          "name": "grpc",
+          "bytes": 41348771
+        }
+      ],
+      "versions": {
+        "crewai": "1.15.45"
+      },
+      "loc": 56,
+      "import_seconds": 0.711,
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "schema in prompt, JSON parsed from text",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "returned an answer",
+        "model_calls": 3
+      },
+      "github": {
+        "full_name": "crewAIInc/crewAI",
+        "stars": 61339,
+        "github_license": "MIT",
+        "pushed_at": "2026-11-28",
+        "latest_release": "1.15.45",
+        "latest_release_date": "2026-11-24"
+      },
+      "package_license": "not declared",
+      "version_published": "2026-11-24"
+    },
+    {
+      "id": "google_adk",
+      "name": "Google ADK",
+      "lang": "Python",
+      "doc": "google-adk",
+      "limit_setting": "`RunConfig(max_llm_calls=...)`",
+      "installed_packages": 84,
+      "install_bytes": 265010210,
+      "largest": [
+        {
+          "name": "litellm",
+          "bytes": 137518508
+        },
+        {
+          "name": "google",
+          "bytes": 24666733
+        },
+        {
+          "name": "botocore",
+          "bytes": 21259330
+        }
+      ],
+      "versions": {
+        "google-adk": "2.15.1",
+        "litellm": "1.111.0"
+      },
+      "loc": 54,
+      "import_seconds": 0.371,
+      "tests": {
+        "passed": 8,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "JSON schema (response_format)",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised LlmCallsLimitExceededError",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "google/adk-python",
+        "stars": 22407,
+        "github_license": "Apache-2.0",
+        "pushed_at": "2026-11-28",
+        "latest_release": "v2.15.1",
+        "latest_release_date": "2026-11-25"
+      },
+      "package_license": "Apache Software License",
+      "version_published": "2026-11-25"
+    },
+    {
+      "id": "typescript_ai_sdk",
+      "name": "Vercel AI SDK",
+      "lang": "TypeScript",
+      "doc": "vercel-ai-sdk",
+      "limit_setting": "`stopWhen: isStepCount(...)`",
+      "installed_packages": 12,
+      "install_bytes": 19185866,
+      "largest": [
+        {
+          "name": "ai",
+          "bytes": 8557075
+        },
+        {
+          "name": "zod",
+          "bytes": 6148944
+        },
+        {
+          "name": "@ai-sdk/provider-utils",
+          "bytes": 1747392
+        }
+      ],
+      "versions": {
+        "ai": "7.0.184",
+        "@ai-sdk/openai-compatible": "3.0.96"
+      },
+      "loc": 54,
+      "import_seconds": 0.057,
+      "tests": {
+        "passed": 8,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "JSON schema (response_format)",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised NoOutputGeneratedError",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "vercel/ai",
+        "stars": 28269,
+        "github_license": "NOASSERTION",
+        "pushed_at": "2026-11-28",
+        "latest_release": "@ai-sdk/workflow-harness@1.0.196",
+        "latest_release_date": "2026-11-27"
+      },
+      "package_license": "Apache-2.0",
+      "version_published": "2026-11-27"
+    },
+    {
+      "id": "typescript_mastra",
+      "name": "Mastra",
+      "lang": "TypeScript",
+      "doc": "mastra",
+      "limit_setting": "`maxSteps`",
+      "installed_packages": 146,
+      "install_bytes": 80949694,
+      "largest": [
+        {
+          "name": "@mastra/core",
+          "bytes": 42084905
+        },
+        {
+          "name": "zod",
+          "bytes": 6148944
+        },
+        {
+          "name": "@a2a-js/sdk-v1",
+          "bytes": 4294472
+        }
+      ],
+      "versions": {
+        "@mastra/core": "1.86.0"
+      },
+      "loc": 57,
+      "import_seconds": 0.2,
+      "tests": {
+        "passed": 8,
+        "failed": 0
+      },
+      "model_calls": 12,
+      "structured_output": "JSON schema (response_format)",
+      "blocked_network": [],
+      "step_limit": {
+        "outcome": "raised Error",
+        "model_calls": 2
+      },
+      "github": {
+        "full_name": "mastra-ai/mastra",
+        "stars": 29876,
+        "github_license": "NOASSERTION",
+        "pushed_at": "2026-11-28",
+        "latest_release": "@mastra/core@1.86.0",
+        "latest_release_date": "2026-11-25"
+      },
+      "package_license": "Apache-2.0",
+      "version_published": "2026-11-25"
+    }
+  ]
+}

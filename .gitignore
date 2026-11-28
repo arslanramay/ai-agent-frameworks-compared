@@ -1,0 +1,19 @@
+# Virtualenvs and installs, one per framework
+.venv/
+.venv*/
+node_modules/
+.measure/
+
+# Python build and test leftovers
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+
+# Local settings; never commit real keys
+.env
+.env.*
+!.env.example
+
+.DS_Store
+.ruff_cache/

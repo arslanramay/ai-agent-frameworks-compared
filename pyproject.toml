@@ -1,0 +1,16 @@
+[project]
+name = "research-task"
+version = "0.1.0"
+description = "The shared task for ai-agent-frameworks-compared: tools, corpus, golden questions and the fake LLM server."
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["research_task"]
+
+[tool.setuptools.package-data]
+research_task = ["corpus/*.md", "instructions.md"]

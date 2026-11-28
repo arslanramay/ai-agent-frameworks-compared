@@ -1,0 +1,2 @@
+# Test-only dependencies, installed into every framework virtualenv next to its requirements.txt.
+pytest==9.2.0
